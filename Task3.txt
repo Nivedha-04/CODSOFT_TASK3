@@ -1,0 +1,105 @@
+public class userInfo {
+     String name;
+     int bankid;
+     double balance;
+	
+  
+
+
+	public userInfo(String name, int bankid, double balance) {
+		
+		this.name = name;
+		this.bankid = bankid;
+		this.balance = balance;
+	}
+
+
+
+
+	@Override
+	public String toString() {
+		return "userInfo [name=" + name + ", bankid=" + bankid + ", balance=" + balance + "]";
+	}
+     
+}
+import java.util.Scanner;
+
+public class ATM extends userInfo{
+	 public ATM(String name, int bankid, double balance) {
+		super(name, bankid, balance);
+		// TODO Auto-generated constructor stub
+	}
+	double amount;
+		
+		
+		public void withdraw(double amount) {
+			
+			if(amount>0&&amount<=balance) {
+				balance-=amount;
+				System.out.println("₹"+amount+" withdrawn successfully");
+		}else if(amount>balance) {
+			System.out.println("Insufficient amount to withdraw");
+		}else {
+			System.out.println("Invalid withdrawl amount");
+		}	
+		}
+		public void deposit(double amount) {
+			
+			if(amount>0) {
+				balance+=amount;
+				System.out.println("₹"+amount+" deposited successfully");
+			}
+		}
+		public void checkBalance(){
+			System.out.println("Current Balance:"+balance);
+	}
+		public static void main(String[] args) {
+			Scanner s=new Scanner(System.in);
+			
+			System.out.println("---Welcome to ABC Bank---");
+			System.out.println("Enter Name:");
+			String name=s.next().toUpperCase();
+			System.out.println("Enter UserId:");
+			int bankid=s.nextInt();
+			System.out.println("Enter Intial Balance:");
+			double balance=s.nextDouble();
+			System.out.println("Enter Amount:");
+			double amount=s.nextDouble( );
+			
+			ATM atm=new ATM(name,bankid,balance);
+			
+			while(true) {
+			System.out.println("--OPTIONS--");
+			System.out.println("1.Check Balance");
+			System.out.println("2.Deposit");
+			System.out.println("3.Withdraw");
+			System.out.println("4.Exit");
+			System.out.println("Select Options:");
+			break;
+			}
+			
+			int option=s.nextInt();
+			System.out.println(atm.toString());
+			
+			switch(option) {
+			case 1: atm.checkBalance();
+			break;
+			case 2:
+				   
+			       atm.deposit(amount);
+			break;   
+			case 3: 
+				   
+			       atm.withdraw(amount);
+			break;
+			case 4:
+				System.out.println("---You may exit now---");
+			break;
+			default:
+				System.out.println("Invalid input has been selected.");
+			}
+			System.out.println("---Thank you for using the ABC Bank's ATM---");
+		    System.out.println("---Welcome again---");
+		}
+}
+
